@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FROSTLIGHT｜银白圣诞魔法粒子互动秀</title>
+<meta name="description" content="Three.js + MediaPipe 手势交互的银白圣诞魔法粒子秀：圣诞树、李雨锌、星云、祝福文字无缝变形。">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="hud-top">
+  <div id="title">✦ FROSTLIGHT ✦</div>
+  <div id="subtitle">银白圣诞魔法粒子互动秀</div>
+</header>
+
+<div id="status" role="status" aria-live="polite">圣诞星正在降临…</div>
+<div id="hint">向右滑动手掌 · 显现名字</div>
+
+<!-- 摄像头小窗：只显示黑白手骨架，不显示真实画面 -->
+<div id="cam-box" hidden>
+  <video id="cam-video" autoplay playsinline muted></video>
+  <canvas id="cam-canvas" width="160" height="120"></canvas>
+  <div id="cam-label">手势识别中</div>
+</div>
+
+<nav id="controls">
+  <button id="btn-gesture" type="button">开启手势</button>
+  <button data-stage="name" type="button">→ 李雨锌</button>
+  <button data-stage="nebula" type="button">✋ 星云</button>
+  <button data-stage="happy" type="button">🤏 天天开心</button>
+  <button data-stage="tree" type="button">✊ 圣诞树</button>
+  <button id="btn-sound" type="button" aria-pressed="false">🔇 声音</button>
+  <button id="btn-replay" type="button">↻ 重播开场</button>
+</nav>
+
+<div id="keys">键盘：→ 名字 · 空格 星云 · P 轻捏 · F 握拳 · 拖动轻微旋转视角</div>
+<div id="toast" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
